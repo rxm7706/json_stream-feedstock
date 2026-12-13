@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: json_stream
+  version: "2.5.5"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 70c001dbc16f2cacf092c021cd137a43dde2c91654ca23c6e0cb695666135869
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - wheel
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - json-stream-rs-tokenizer >=0.4.17
+
+tests:
+  - python:
+      imports:
+        - json_stream
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Streaming JSON encoder and decoder
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://github.com/daggaz/json-stream
+
+extra:
+  recipe-maintainers:
+    - rxm7706
